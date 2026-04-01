@@ -1,89 +1,113 @@
-# Sign Kit - Avatar-based ISL Toolkit
+# 🤟 Sign Kit - AI-powered Indian Sign Language (ISL) Toolkit
 
-An AI-powered Indian Sign Language (ISL) generation toolkit. This project translates English/Hindi text or audio, and even Instagram Reels/Shorts (OCR text + audio transcription), directly into ISL 3D Avatar animations in real-time.
+![Sign Kit Banner](https://img.shields.io/badge/Sign_Language-AI_Powered-blue?style=for-the-badge&logo=ai)
+![Framework](https://img.shields.io/badge/React-Three.js-20232A?style=for-the-badge&logo=react)
+![Backend](https://img.shields.io/badge/FastAPI-Python-009688?style=for-the-badge&logo=fastapi)
 
-## Tech Stack
-- **Frontend**: React, Three.js, React Three Fiber, Kalidokit (for IK body solving).
-- **Backend**: FastAPI (Python).
-- **AI Models**: OpenAI Whisper (Audio to Text), Google Gemini (Text meaning to ISL Gloss & Vision OCR for videos), MediaPipe (Pose/Hand detection).
+An advanced, AI-driven platform that translates text, audio, and social media **Reels/Shorts** into real-time **3D Avatar animations** for Indian Sign Language (ISL). 🚀
 
 ---
 
-## 🚀 Setup & the Execution Guide
+## ✨ Key Features
 
-The project is split into two parts: `client` (Frontend) and `server` (Backend). You need 2 terminals to run them simultaneously.
+- **🔤 Text to Sign**: Instantly convert English or Hindi text into fluid ISL animations.
+- **🎙️ Audio to Sign**: Upload any audio file; **Whisper AI** transcribes it, and **Gemini** translates it to ISL gloss.
+- **🎬 Reel to Sign**: The ultimate tool for accessibility! Upload an Instagram Reel/Short, and our system reads the on-screen text and audio to generate signs.
+- **🏃 Real-time 3D**: High-quality 3D Avatars with smooth transitions and accurate hand-tracking interpolation.
+- **📁 Easy Motion Library**: Add new signs just by recording a video and letting our extractor do the work.
 
-### 1. Backend (Server) Setup
-Open Terminal 1 and navigate to the `server` directory.
+---
+
+## 🛠️ Tech Stack
+
+| Component | Technology | Role |
+| :--- | :--- | :--- |
+| **Frontend** | React, Three.js, R3F | 3D Rendering & UI |
+| **Animation** | Kalidokit | Inverse Kinematics (IK) Body Solving |
+| **Backend** | FastAPI (Python) | High-performance API |
+| **Speech** | OpenAI Whisper | Audio to Text Transcription |
+| **Brain** | Google Gemini 2.5 Flash | Text Analysis & Vision OCR |
+| **Vision** | MediaPipe, OpenCV | Pose & Hand Detection |
+
+---
+
+## 🚀 Quick Setup Guide
+
+Get the project running in less than 5 minutes! ⏱️ You'll need two terminals open.
+
+### 1️⃣ Backend Setup (Python)
 
 ```bash
+# 📂 Navigate to the server folder
 cd server
-```
 
-**Step 1: Create and activate a Virtual Environment**
-```bash
+# 🐍 Create a virtual environment
 python -m venv venv
-# On Windows:
-source venv/Scripts/activate
+
+# 🔓 Activate the environment
 # On Mac/Linux:
 source venv/bin/activate
-```
+# On Windows:
+source venv/Scripts/activate
 
-**Step 2: Install dependencies**
-```bash
+# 📦 Install dependencies
 pip install -r requirements.txt
-# Ensure you also have dependencies for mediapipe extractor:
 pip install "mediapipe==0.10.14" opencv-python
-```
 
-**Step 3: Setup Environment Variables**
-Create a `.env` file in the `server` folder and add your Gemini API Key:
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-```
+# 🔑 Add your Gemini API Key in a .env file!
+echo "GEMINI_API_KEY=your_key_here" > .env
 
-**Step 4: Run the Backend server**
-```bash
+# 🔥 Start the server
 uvicorn main:app --port 8000 --reload
 ```
-The backend is now running at `http://localhost:8000`
 
 ---
 
-### 2. Frontend (Client) Setup
-Open Terminal 2 and navigate to the `client` directory.
+### 2️⃣ Frontend Setup (React)
 
 ```bash
+# 📂 Navigate to the client folder
 cd client
-```
 
-**Step 1: Install dependencies**
-```bash
-npm install
-# or if using legacy peer deps:
+# 📦 Install dependencies
 npm install --legacy-peer-deps
-```
 
-**Step 2: Start the React App**
-```bash
+# ✨ Start the development server
 npm run dev
 ```
-The frontend is now running at `http://localhost:5173`. Open this URL in your browser!
+
+🎯 **Open:** `http://localhost:5173` in your browser.
 
 ---
 
-## 🛠 Features Unlocked
-- **Classic Text to Sign**: Type text and the Avatar fingerspells or signs predefined words.
-- **Audio to Sign (Whisper)**: Upload audio, Whisper transcribes it, Gemini converts to ISL root words (SOV grammar), and Avatar signs it.
-- **Video Reel to Sign (Vision OCR + Whisper)**: Upload an MP4. The system isolates audio for Whisper whilst snapping keyframes for Gemini Vision OCR to read on-screen text. The combined text is then signed by the Avatar.
-- **Auto-interpolation**: The MediaPipe offline extractor interpolates lost hand tracking frames for smooth animations.
+## 📂 Project Structure
 
-## 🤝 Adding New Signs (Advanced)
-If you want to add a new full-word sign instead of having it fingerspelled:
-1. Record an MP4 of a person signing the word.
-2. Run the extractor script:
+```text
+reel/
+├── client/          # 🎨 React + Three.js Frontend
+├── server/          # ⚙️ FastAPI + AI Models Backend
+├── README.md        # 📖 Documentation
+└── .gitignore       # 🚫 Files to ignore
+```
+
+---
+
+## 🤝 How to Add New Signs
+
+Want the Avatar to learn a new word? It's simple:
+
+1. Record a video of the sign.
+2. Run the extractor:
    ```bash
    cd server
-   python mediapipe_extractor.py "path/to/video.mp4" --out WORD_motion.json
+   python mediapipe_extractor.py "my_video.mp4" --out WORD_motion.json
    ```
-3. The `.json` is saved dynamically into `client/public/`. The system immediately recognizes it and next time you type that word, the Avatar will perform the full animation!
+3. The new animation is automatically saved and ready to use! 🎉
+
+---
+
+## 🌟 Support & Feedback
+
+If you find this project useful, don't forget to **Star ⭐** the repo! 
+
+Together, let's make the digital world more accessible for everyone. 🌏💙
